@@ -1,0 +1,1 @@
+<?php return ['dsn'=>'pgsql:host=127.0.0.1;port=5432;dbname=mars_bookshelf','db_user'=>'YOUR_MAC_USERNAME','db_password'=>'','admin_password'=>'CHANGE_ME','sendgrid_key'=>'','sender_email'=>'','admin_email'=>''];

@@ -1,0 +1,7 @@
+config.php
+.env
+.env.*
+.git
+.DS_Store
+*.zip
+*.log
