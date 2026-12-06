@@ -1,14 +1,98 @@
 [
-  ["Cardcaptor Sakura", "Manga", 1299, 10, "A young girl discovers magical cards.", "/images/images.jpeg"],
-  ["Ponyo", "Studio Ghibli", 1999, 8, "A film comic about a magical friendship by the sea.", "/images/images-2.jpeg"],
-  ["My Neighbor Totoro", "Studio Ghibli", 1999, 12, "A film comic about sisters and mysterious forest spirits.", "/images/totoro.jpg"],
-  ["Naruto", "Manga", 999, 15, "A young ninja dreams of becoming his village's leader.", "/images/images-3.jpeg"],
-  ["Fullmetal Alchemist", "Manga", 1199, 9, "Two brothers seek to restore what they lost through alchemy.", "/images/images-4.jpeg"],
-  ["Chainsaw Man", "Manga", 1199, 14, "A young devil hunter gains extraordinary powers.", "/images/images-5.jpeg"],
-  ["Attack on Titan", "Manga", 1299, 7, "Humanity struggles to survive behind enormous walls.", "/images/images-6.jpeg"],
-  ["Jujutsu Kaisen", "Manga", 1199, 11, "Students battle supernatural curses.", "/images/Volume_1.webp"],
-  ["Spirited Away", "Studio Ghibli", 1999, 8, "A film comic about a girl in a mysterious spirit world.", "/images/images-7.jpeg"],
-  ["Howl's Moving Castle", "Studio Ghibli", 1999, 6, "A film comic about a curse and a wandering magical castle.", "/images/images-8.jpeg"],
-  ["Kiki's Delivery Service", "Studio Ghibli", 1899, 8, "A film comic about a young witch finding independence.", "/images/images-9.jpeg"],
-  ["Princess Mononoke", "Studio Ghibli", 1999, 5, "A film comic about conflict between humans and forest spirits.", "/images/images-10.jpeg"]
+  [
+    "Cardcaptor Sakura",
+    "Manga",
+    1299,
+    10,
+    "Sakura Kinomoto is an ordinary elementary school student until she accidentally releases a collection of powerful magical cards from a mysterious book. With the help of her guardian Keroberos and her best friend Tomoyo, Sakura must recover the missing cards before their magic causes trouble. A charming adventure filled with friendship, romance, beautiful costumes and unforgettable magical moments.",
+    "/images/images.jpeg"
+  ],
+  [
+    "Ponyo – Picture Book",
+    "Studio Ghibli Picture Books",
+    1999,
+    8,
+    "An illustrated picture book adaptation of the original Studio Ghibli animated film. A curious little goldfish escapes her underwater home and meets a five-year-old boy named Sosuke. As their friendship grows, Ponyo dreams of becoming human, but her newfound magical abilities begin to disrupt the balance of nature. A beautifully illustrated story about childhood, friendship, family and the extraordinary magic hidden in everyday life.",
+    "/images/images-2.jpeg"
+  ],
+  [
+    "My Neighbor Totoro – Picture Book",
+    "Studio Ghibli Picture Books",
+    1999,
+    12,
+    "An illustrated picture book adaptation of the original Studio Ghibli animated film. Sisters Satsuki and Mei move to the countryside with their father while their mother recovers in the hospital. As they explore their new surroundings, they discover friendly forest spirits, including a mysterious creature named Totoro. This heartwarming story celebrates childhood imagination, family, nature and the comfort of finding magic in unexpected places.",
+    "/images/totoro.jpg"
+  ],
+  [
+    "Naruto",
+    "Manga",
+    999,
+    15,
+    "Naruto Uzumaki is a mischievous young ninja who dreams of becoming the Hokage, the strongest and most respected leader of his village. Despite being rejected by those around him, he refuses to give up. Alongside his teammates, Naruto begins a journey filled with dangerous missions, unexpected friendships and personal challenges. Perfect for readers who enjoy action, adventure and stories about perseverance.",
+    "/images/images-3.jpeg"
+  ],
+  [
+    "Fullmetal Alchemist",
+    "Manga",
+    1199,
+    9,
+    "Brothers Edward and Alphonse Elric attempt a forbidden act of alchemy that leaves them with devastating consequences. Determined to restore what they have lost, they set out in search of the legendary Philosopher's Stone. Their journey leads them into a world of political secrets, dangerous enemies and difficult moral choices. A powerful fantasy adventure exploring sacrifice, brotherhood and the price of ambition.",
+    "/images/images-4.jpeg"
+  ],
+  [
+    "Chainsaw Man",
+    "Manga",
+    1199,
+    14,
+    "Denji is a young man struggling to survive while paying off an overwhelming debt by hunting devils alongside his loyal companion Pochita. After a life-changing betrayal, he gains extraordinary powers and enters the dangerous world of professional devil hunters. Combining dark humor, intense action and emotional storytelling, Chainsaw Man explores loneliness, desire and the search for an ordinary life.",
+    "/images/images-5.jpeg"
+  ],
+  [
+    "Attack on Titan",
+    "Manga",
+    1299,
+    7,
+    "Humanity lives behind enormous walls to protect itself from mysterious giants known as Titans. When the safety of their hometown is shattered, Eren Yeager and his friends are drawn into humanity's fight for survival. As they confront terrifying enemies, they begin to uncover secrets about their world. A gripping dark fantasy filled with suspense, action and questions about freedom and humanity.",
+    "/images/images-6.jpeg"
+  ],
+  [
+    "Jujutsu Kaisen",
+    "Manga",
+    1199,
+    11,
+    "Yuji Itadori is a talented high school student whose life changes after encountering a powerful cursed object. Drawn into a hidden world of supernatural threats, he joins a school that trains jujutsu sorcerers to fight dangerous curses. Together with his new classmates, Yuji faces increasingly difficult challenges in a story that blends supernatural horror, humor, friendship and exciting battles.",
+    "/images/Volume_1.webp"
+  ],
+  [
+    "Spirited Away – Picture Book",
+    "Studio Ghibli Picture Books",
+    1999,
+    8,
+    "An illustrated picture book adaptation of the original Studio Ghibli animated film. While moving to a new home with her parents, ten-year-old Chihiro accidentally enters a mysterious spirit world. When her parents are transformed into pigs, she must find the courage to survive in an extraordinary bathhouse filled with magical beings. Along the way, she discovers the importance of kindness, independence and remembering who she is. A magical coming-of-age adventure.",
+    "/images/images-7.jpeg"
+  ],
+  [
+    "Howl's Moving Castle – Picture Book",
+    "Studio Ghibli Picture Books",
+    1999,
+    6,
+    "An illustrated picture book adaptation of the original Studio Ghibli animated film. Sophie, a quiet young hatmaker, finds her ordinary life turned upside down when a mysterious witch transforms her into an elderly woman. Searching for a way to break the curse, she encounters a wandering castle inhabited by an unpredictable wizard and a talking fire demon. An enchanting adventure about love, courage, identity and finding beauty beyond appearances.",
+    "/images/images-8.jpeg"
+  ],
+  [
+    "Kiki's Delivery Service – Picture Book",
+    "Studio Ghibli Picture Books",
+    1899,
+    8,
+    "An illustrated picture book adaptation of the original Studio Ghibli animated film. Thirteen-year-old Kiki leaves home with her black cat Jiji to begin her training as an independent witch. Settling in a beautiful seaside town, she starts a delivery business using her ability to fly. As she navigates new friendships, responsibilities and moments of self-doubt, Kiki learns what it means to grow up and believe in herself.",
+    "/images/images-9.jpeg"
+  ],
+  [
+    "Princess Mononoke – Picture Book",
+    "Studio Ghibli Picture Books",
+    1999,
+    5,
+    "An illustrated picture book adaptation of the original Studio Ghibli animated film. After being afflicted by a mysterious curse, a young warrior named Ashitaka travels in search of a cure. He becomes caught in a conflict between a growing industrial settlement and the ancient spirits of the forest. There he meets San, a fierce young woman raised by wolves. An epic fantasy exploring humanity's relationship with nature, compassion and the complexity of conflict.",
+    "/images/images-10.jpeg"
+  ]
 ]
