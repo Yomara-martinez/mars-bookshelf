@@ -193,3 +193,29 @@ footer {
     outline: 2px solid #a54d63;
     outline-offset: 3px;
 }
+
+
+/* Account validation alerts */
+
+.account-alert {
+    background: #fce8e8;
+    color: #b42318;
+    border: 1px solid #e4a0a0;
+    border-left: 4px solid #b42318;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+#customer-form input.input-error {
+    border: 2px solid #c83b3b;
+    background: #fff8f8;
+}
+
+#customer-form input.input-error:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(200, 59, 59, .12);
+}

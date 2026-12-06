@@ -90,4 +90,36 @@ async function init(){try{const me=await api('me');user=me.user;loggedIn=me.admi
 function bindHearts(root){root.querySelectorAll('[data-heart]').forEach(b=>b.onclick=()=>{const id=+b.dataset.heart;wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];save();if(location.hash==='#wishlist')showWishlist();else if(location.hash.startsWith('#book/'))showBook(id);else if(document.querySelector('#grid'))draw();});}
 function showBook(id){const p=products.find(x=>x.id===id);if(!p){app.textContent='Book unavailable';return;}app.innerHTML=`<section class="content"><a href="#shop">← Back to collection</a><div class="book-detail">${cover(p)}<div><small>${esc(p.category)}</small><h1>${esc(p.name)}</h1><p>${esc(p.description)}</p><h2>${money(p.price)}</h2><p>${p.stock} in stock</p><button id="buy" ${p.stock<=(cart[id]||0)?'disabled':''}>Add to cart</button> <button class="secondary" data-heart="${id}">${wishlist.includes(id)?'♥ Saved':'♡ Save to wishlist'}</button><p id="notice"></p><a href="#cart">View cart</a></div></div></section>`;bindHearts(app);app.querySelector('#buy').onclick=()=>{change(id,1);showBook(id);notice('Added to cart');};}
 function showWishlist(){app.innerHTML=`<section class="content"><h2>My wishlist</h2><p>${user?'Saved to your account':'Log in to save your wishlist across devices.'}</p>${wishlist.map(id=>{const p=products.find(x=>x.id===id);return p?`<div class="line"><a href="#book/${id}">${esc(p.name)}</a><div class="actions">${money(p.price)} <button data-move="${id}" ${p.stock<=(cart[id]||0)?'disabled':''}>Move to cart</button><button class="secondary" data-heart="${id}">♥ Remove</button></div></div>`:'';}).join('')||'<p>No saved books yet.</p>'}<a href="#shop">Continue shopping</a></section>`;bindHearts(app);app.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{const id=+b.dataset.move;cart[id]=(cart[id]||0)+1;wishlist=wishlist.filter(x=>x!==id);save();showWishlist();});}
-async function showAccount(register=false){if(user){const orders=await api('my-orders');app.innerHTML=`<section class="content"><h2>Welcome, ${esc(user.name)}</h2><p>${esc(user.email)}</p><a href="#wishlist">My wishlist</a> · <a href="#cart">My cart</a><h3>Order history</h3>${orders.map(o=>`<p>Order #${o.id} — ${money(o.total)} — ${new Date(o.created_at).toLocaleDateString()}</p>`).join('')||'<p>No orders yet.</p>'}<button id="customer-logout">Log out</button></section>`;app.querySelector('#customer-logout').onclick=async()=>{await pending;await api('logout','POST');user=null;loggedIn=false;cart={};wishlist=[];save();updateNav();showAccount();};return;}app.innerHTML=`<section class="content"><h2>${register?'Create account':'Log in'}</h2><form id="customer-form">${register?'<label>Full name<input name="name" required></label>':''}<label>Email address<input name="email" type="email" required></label><label>Password<input name="password" type="password" minlength="8" required></label><button>${register?'Register':'Log in'}</button></form><button class="secondary" id="switch">${register?'Already registered? Log in':'Create an account'}</button><p id="notice"></p></section>`;app.querySelector('#switch').onclick=()=>showAccount(!register);app.querySelector('#customer-form').onsubmit=async e=>{e.preventDefault();try{const guestCart=cart,guestWishlist=wishlist;user=await api(register?'register':'customer-login','POST',Object.fromEntries(new FormData(e.target)));loggedIn=false;const saved=await api('saved');cart={...saved.cart};for(const [id,q] of Object.entries(guestCart)){const p=products.find(x=>x.id===+id);if(p&&p.stock)cart[id]=Math.min(100,p.stock,(cart[id]||0)+q);}wishlist=[...new Set([...saved.wishlist,...guestWishlist])];localStorage.removeItem('marsCart');localStorage.removeItem('marsWishlist');save();updateNav();showAccount();}catch(err){notice(err.message);}};}
+async function showAccount(register=false){if(user){const orders=await api('my-orders');app.innerHTML=`<section class="content"><h2>Welcome, ${esc(user.name)}</h2><p>${esc(user.email)}</p><a href="#wishlist">My wishlist</a> · <a href="#cart">My cart</a><h3>Order history</h3>${orders.map(o=>`<p>Order #${o.id} — ${money(o.total)} — ${new Date(o.created_at).toLocaleDateString()}</p>`).join('')||'<p>No orders yet.</p>'}<button id="customer-logout">Log out</button></section>`;app.querySelector('#customer-logout').onclick=async()=>{await pending;await api('logout','POST');user=null;loggedIn=false;cart={};wishlist=[];save();updateNav();showAccount();};return;}app.innerHTML=`<section class="content"><h2>${register?'Create account':'Log in'}</h2><form id="customer-form">${register?'<label>Full name<input name="name" required></label>':''}<label>Email address<input name="email" type="email" required></label><label>Password<input name="password" type="password" minlength="8" required></label><button>${register?'Register':'Log in'}</button></form><button class="secondary" id="switch">${register?'Already registered? Log in':'Create an account'}</button><p id="notice"></p></section>`;app.querySelector('#switch').onclick=()=>showAccount(!register);app.querySelector('#customer-form').onsubmit=async e=>{e.preventDefault();try{const guestCart=cart,guestWishlist=wishlist;user=await api(register?'register':'customer-login','POST',Object.fromEntries(new FormData(e.target)));loggedIn=false;const saved=await api('saved');cart={...saved.cart};for(const [id,q] of Object.entries(guestCart)){const p=products.find(x=>x.id===+id);if(p&&p.stock)cart[id]=Math.min(100,p.stock,(cart[id]||0)+q);}wishlist=[...new Set([...saved.wishlist,...guestWishlist])];localStorage.removeItem('marsCart');localStorage.removeItem('marsWishlist');save();updateNav();showAccount();}catch(err){
+    const form = app.querySelector('#customer-form');
+    if (!form) return;
+
+    const email = form.querySelector('[name="email"]');
+    const duplicate = register &&
+        /email.*(already|exists|registered|in use|taken)|duplicate|already.*email/i.test(err.message);
+
+    let alert = form.querySelector('.account-alert');
+
+    if (!alert) {
+        alert = document.createElement('div');
+        alert.className = 'account-alert';
+        alert.setAttribute('role', 'alert');
+        form.prepend(alert);
+    }
+
+    alert.textContent = duplicate
+        ? 'Email already in use. Please log in or use a different email address.'
+        : err.message;
+
+    if (duplicate && email) {
+        email.classList.add('input-error');
+        email.setAttribute('aria-invalid', 'true');
+        email.focus();
+
+        email.addEventListener('input', () => {
+            email.classList.remove('input-error');
+            email.removeAttribute('aria-invalid');
+            alert.remove();
+        }, {once: true});
+    }
+}};}
